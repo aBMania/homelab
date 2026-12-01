@@ -25,7 +25,7 @@ spec:
         remediation:
             retries: 3
     values:
-      # Same 3.5.2 tag, rebuilt 2026-11-26: drops the kernel-header package (108 CVE hits)
+      # Newer upstream digest of the same 3.5.2 tag (published 2026-11-26): drops the kernel-header package (108 CVE hits)
       # and fixes apt, Go stdlib and x/net (19 -> 11 fixable HIGH, trivy 2026-11-30).
       # Drop once a chart bump ships this digest or newer (Renovate doesn't track it here).
       image:
