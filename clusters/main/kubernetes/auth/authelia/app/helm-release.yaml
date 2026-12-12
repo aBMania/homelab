@@ -166,6 +166,11 @@ spec:
           - domain:
               - "status.${DOMAIN_0}"
             policy: one_factor
+          # Cambuse (menu and shopping list): its household, password only (used in shops, on phones)
+          - domain:
+              - "cambuse.${DOMAIN_0}"
+            policy: one_factor
+            subject: group:cambuse
           # Admins at home: password only
           - domain:
               - ${DOMAIN_0}
