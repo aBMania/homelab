@@ -1,0 +1,58 @@
+# Cambuse (fait-maison/cambuse): the household's menu and shopping list, behind Authelia.
+# One Node pod (Recreate: live sync between devices goes through the pod's memory) and its own
+# CNPG cluster on the default class local-data. The app reads only Remote-User (LLDAP uid) and
+# maps people to the household listed in the encrypted values (valeurs.secret.yaml).
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: cambuse
+  namespace: cambuse
+spec:
+  interval: 5m
+  chart:
+    spec:
+      # renovate: registryUrl=oci://ghcr.io/fait-maison/helm
+      chart: cambuse
+      version: 1.0.0
+      sourceRef:
+        kind: HelmRepository
+        name: fait-maison
+        namespace: flux-system
+      interval: 5m
+  install:
+    createNamespace: true
+  # The household (LLDAP uids, first names) and the starting recipe library: encrypted
+  valuesFrom:
+    - kind: Secret
+      name: cambuse-valeurs
+      valuesKey: values.yaml
+  values:
+    ingress:
+      enabled: true
+      className: traefik
+      host: cambuse.${DOMAIN_0}
+      tlsSecretName: cambuse-tls
+      # The chart sets the websecure entrypoint, TLS, and the middleware chain: its own
+      # Remote-User eraser, then authelia.middleware below
+      annotations:
+        cert-manager.io/cluster-issuer: domain-0-le-prod
+    authelia:
+      middleware: traefik-auth@kubernetescrd
+    deconnexionUrl: https://auth.${DOMAIN_0}/logout?rd=https://cambuse.${DOMAIN_0}/
+    postgres:
+      instances: 1
+      taille: 2Gi
+      # No CNPG backup yet: the data disk (tank2/talos-data) has hourly + daily TrueNAS snapshots,
+      # replicated to the HDD pool. CNPG → S3 comes with Stage 3 (storage design).
+      sauvegarde:
+        active: false
+    networkPolicy:
+      enabled: true
+      # Traefik only: its namespace, and its pods (app.kubernetes.io/name: traefik, the chart default)
+      traefik:
+        namespaceSelector:
+          kubernetes.io/metadata.name: traefik
+      # Postgres: only the app, its own instances and the operator
+      postgres:
+        enabled: true
+        operateurNamespace: cloudnative-pg

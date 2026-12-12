@@ -9,3 +9,4 @@ resources:
   # Re-enable by restoring this line: the app folder is kept.
   # - veggie-planner/ks.yaml
   - whosaid/ks.yaml
+  - cambuse/ks.yaml
