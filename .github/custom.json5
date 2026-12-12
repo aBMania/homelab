@@ -9,6 +9,11 @@
   "prHourlyLimit": 0,
   "packageRules": [
     {
+      "description": ["The trueforge-org preset (quickMerge) automerges GitHub Actions and mise tools straight to main: every merge here is reviewed by hand"],
+      "matchManagers": ["github-actions", "mise"],
+      "automerge": false
+    },
+    {
       "description": ["Talos/Kubernetes/Flux version bumps are cluster upgrades: never automerge. Override the preset's labels, because the 'automerge' label alone makes the GitHub automerge workflow merge the PR (that's how kubelet 1.37 went live unreviewed on 2026-10-08)"],
       "matchPackageNames": ["ghcr.io/siderolabs/kubelet", "ghcr.io/siderolabs/installer", "ghcr.io/siderolabs/talosctl", "registry.k8s.io/kubectl", "ghcr.io/fluxcd/flux-manifests"],
       "matchUpdateTypes": ["major", "minor"],
