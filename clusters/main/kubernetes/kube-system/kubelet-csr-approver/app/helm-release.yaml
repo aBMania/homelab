@@ -15,6 +15,11 @@ spec:
         name: truecharts
         namespace: flux-system
       interval: 30m
+  # Flux >= 2.10.2 (helm-controller 1.7.3) rejects remote $ref in values.schema.json, which charts on older TrueCharts common use
+  install:
+    disableSchemaValidation: true
+  upgrade:
+    disableSchemaValidation: true
   values:
     podOptions:
       # Newer TrueCharts common defaults to user namespaces (hostUsers: false), which Talos
