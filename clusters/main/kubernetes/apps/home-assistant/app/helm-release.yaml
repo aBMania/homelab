@@ -28,9 +28,26 @@ spec:
     podOptions:
       # Talos has user namespaces disabled (and hostNetwork rules them out anyway)
       hostUsers: true
+    # The host network puts HA in the node's network namespace, where Cilium pod policies don't
+    # apply. Run it as the image's own non-root user (568) with no added capabilities, so a
+    # compromised HA can't bind a privileged port to spoof NFS clients (TrueNAS NFS needs one),
+    # or sniff/forge raw packets. Trade-off: no ping and DHCP-based discovery integrations.
+    securityContext:
+      container:
+        runAsNonRoot: true
+        runAsUser: 568
+        runAsGroup: 568
+        capabilities:
+          add: []
+          drop:
+            - ALL
+      pod:
+        fsGroup: 568
     workload:
       main:
         podSpec:
+          # HA doesn't use the Kubernetes API
+          automountServiceAccountToken: false
           # LAN discovery (mDNS, SSDP, Chromecast, HomeKit) needs the host network. The pod listens
           # on the node IP, port 8123, and Cilium pod policies (deny-pods-to-private-ranges) don't apply.
           hostNetwork: true
