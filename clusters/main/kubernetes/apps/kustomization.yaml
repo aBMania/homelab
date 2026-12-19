@@ -8,3 +8,4 @@ resources:
   - whosaid/ks.yaml
   - cambuse/ks.yaml
   - home-assistant/ks.yaml
+  - gag/ks.yaml
