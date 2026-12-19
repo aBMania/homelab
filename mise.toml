@@ -2,21 +2,21 @@
 [tools]
 # Match the cluster versions (Talos, Kubernetes, Flux); bump them together with the cluster upgrade.
 # Renovate only bumps patches for these three (see .github/custom.json5).
-talosctl = "1.14.6"
-kubectl = "1.36.6"
+talosctl = "1.14.8"
+kubectl = "1.36.8"
 flux2 = "2.10.0"
 talhelper = "3.1.17"
-k9s = "0.51.0"
+k9s = "0.60.0"
 # Manifests and charts
-helm = "4.3.2"
+helm = "4.3.3"
 kustomize = "5.8.3"
 kubeconform = "0.8.0"
-yq = "4.54.3"
+yq = "4.55.1"
 jq = "1.8.2"
 # Secrets and DNS
 sops = "3.13.3"
-age = "1.3.2"
-terraform = "1.17.2"
+age = "1.4.0"
+terraform = "1.17.3"
 # Network: Hubble flow CLI (Cilium 1.20), used by `mise run net:drops`
 "aqua:cilium/hubble" = "1.20.5"
 
