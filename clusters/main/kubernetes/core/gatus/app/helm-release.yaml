@@ -172,6 +172,19 @@ spec:
                   - type: ntfy
                     description: "Emby unreachable at its public address for 1 h (DNS, router port forward, Traefik or Emby)"
 
+              # Through Traefik (LAN-only `local` middleware): Gatus can't reach the host-network pod
+              # directly (deny-apps-to-api-and-node). manifest.json answers 200 without a login.
+              - name: lan
+                group: home-assistant
+                url: https://home.${DOMAIN_0}/manifest.json
+                interval: 5m
+                conditions:
+                  - "[STATUS] == 200"
+                  - "[CERTIFICATE_EXPIRATION] > 72h"
+                alerts:
+                  - type: ntfy
+                    description: "Home Assistant unreachable through Traefik for 1 h"
+
             # Results pushed by the probe CronJobs (POST /api/v1/endpoints/<group>_<name>/external).
             # heartbeat: a missed push records a failure (about one per 1-2 intervals), so a broken
             # probe alerts after ~1-2 h instead of showing its last result forever.
