@@ -14,11 +14,14 @@ spec:
         name: truecharts
         namespace: flux-system
       interval: 5m
+  # Flux >= 2.10.2 (helm-controller 1.7.3) rejects remote $ref in values.schema.json, which charts on older TrueCharts common use
   install:
+    disableSchemaValidation: true
     createNamespace: true
     remediation:
       retries: 3
   upgrade:
+    disableSchemaValidation: true
     remediation:
       retries: 3
   values:

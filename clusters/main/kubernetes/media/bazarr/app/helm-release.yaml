@@ -15,7 +15,9 @@ spec:
                 name: truecharts
                 namespace: flux-system
             interval: 5m
+    # Flux >= 2.10.2 (helm-controller 1.7.3) rejects remote $ref in values.schema.json, which charts on older TrueCharts common use
     install:
+        disableSchemaValidation: true
         createNamespace: true
         crds: CreateReplace
         remediation:
@@ -24,6 +26,7 @@ spec:
     # default 5m; a rollback then leaves an old version that can't read the migrated DB.
     timeout: 20m
     upgrade:
+        disableSchemaValidation: true
         crds: CreateReplace
         remediation:
             retries: 3
