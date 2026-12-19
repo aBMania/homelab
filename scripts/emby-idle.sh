@@ -25,7 +25,11 @@ if [ -z "$url" ]; then
 fi
 
 playing() {  # prints the number of sessions playing something; fails on error
-  curl -sf -m 15 -H "X-Emby-Token: $key" "$url/emby/Sessions" | jq '[.[] | select(.NowPlayingItem)] | length'
+  # A paused session with no activity for 30 min doesn't count: an abandoned browser tab stays
+  # "playing" (paused) for days and would block maintenance forever.
+  curl -sf -m 15 -H "X-Emby-Token: $key" "$url/emby/Sessions" | jq '[.[] | select(.NowPlayingItem)
+    | select((.PlayState.IsPaused | not)
+      or ((.LastActivityDate // "1970-01-01T00:00:00Z" | sub("\\.[0-9]+"; "") | fromdateiso8601) > (now - 1800)))] | length'
 }
 
 deadline=$(( $(date +%s) + WAIT * ${EMBY_IDLE_MINUTE:-60} ))
