@@ -7,3 +7,4 @@ resources:
   - atelier-piano/ks.yaml
   - whosaid/ks.yaml
   - cambuse/ks.yaml
+  - home-assistant/ks.yaml

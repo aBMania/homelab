@@ -1,0 +1,10 @@
+# Home Assistant runs on the host network (LAN discovery: mDNS, SSDP, Chromecast, HomeKit) as root,
+# which no Pod Security level below privileged allows.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: home-assistant
+  labels:
+    pod-security.kubernetes.io/enforce: privileged
+    pod-security.kubernetes.io/warn: baseline
+    pod-security.kubernetes.io/audit: baseline

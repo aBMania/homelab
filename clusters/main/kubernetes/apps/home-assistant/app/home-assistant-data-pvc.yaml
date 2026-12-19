@@ -1,0 +1,16 @@
+# Home Assistant's config on the SSD data disk (local-data). History lives in the chart's Postgres.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: home-assistant-data
+  namespace: home-assistant
+  annotations:
+    # keep the data if the PVC is ever removed from git (prune: true)
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-data
+  resources:
+    requests:
+      storage: 5Gi
