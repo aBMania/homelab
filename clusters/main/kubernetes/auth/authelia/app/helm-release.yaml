@@ -46,6 +46,12 @@ spec:
               - op: replace
                 path: /spec/template/spec/containers/0/securityContext/runAsNonRoot
                 value: true
+  # Database password (SOPS secret), instead of the chart's PLACEHOLDERPASSWORD
+  valuesFrom:
+    - kind: Secret
+      name: authelia-db
+      valuesKey: password
+      targetPath: cnpg.main.password
   values:
     #        credentials:
     #            minio:
