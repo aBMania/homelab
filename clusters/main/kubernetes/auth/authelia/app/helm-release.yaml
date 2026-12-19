@@ -171,6 +171,11 @@ spec:
               - "cambuse.${DOMAIN_0}"
             policy: one_factor
             subject: group:cambuse
+          # GAG (watering-project tracker, no login of its own): its group, password only
+          - domain:
+              - "gag.${DOMAIN_0}"
+            policy: one_factor
+            subject: group:gag
           # Admins at home: password only
           - domain:
               - ${DOMAIN_0}
