@@ -1,0 +1,39 @@
+# Only Home Assistant and the CNPG operator reach the database. HA runs on the host network,
+# so its connections come from the node, which Cilium always lets in (like kubelet probes).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  # Fail closed: anything not allowed below is refused (HA itself is on the host network, unaffected)
+  name: default-deny-ingress
+  namespace: home-assistant
+spec:
+  podSelector: {}
+  policyTypes: [Ingress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: postgres
+  namespace: home-assistant
+spec:
+  podSelector:
+    matchLabels:
+      cnpg.io/cluster: home-assistant-cnpg-main
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              cnpg.io/cluster: home-assistant-cnpg-main
+      ports:
+        - port: 5432
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: cloudnative-pg
+        - podSelector:
+            matchLabels:
+              cnpg.io/cluster: home-assistant-cnpg-main
+      ports:
+        - port: 5432
+        - port: 8000

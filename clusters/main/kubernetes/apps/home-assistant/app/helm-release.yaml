@@ -24,6 +24,12 @@ spec:
     crds: CreateReplace
     remediation:
       retries: 3
+  # Database password (SOPS secret), instead of the chart's PLACEHOLDERPASSWORD
+  valuesFrom:
+    - kind: Secret
+      name: home-assistant-db
+      valuesKey: password
+      targetPath: dependencies.postgresql.depconfig.password
   values:
     podOptions:
       # Talos has user namespaces disabled (and hostNetwork rules them out anyway)
