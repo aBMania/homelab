@@ -30,6 +30,12 @@ spec:
       retries: 3
   uninstall:
     keepHistory: false
+  # Database password (SOPS secret), instead of the chart's PLACEHOLDERPASSWORD
+  valuesFrom:
+    - kind: Secret
+      name: lldap-db
+      valuesKey: password
+      targetPath: cnpg.main.password
   values:
     global:
       stopAll: false
