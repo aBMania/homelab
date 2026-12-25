@@ -94,11 +94,11 @@ spec:
         enabled: false
 
     # Valkey (redis subchart) image: the chart pins an old "latest" digest with fixable
-    # CRITICAL curl CVEs; this newer digest scanned clean (2026-11-22). Drop this override
+    # fixable CVEs; this is a newer build (2026-12-09: krb5, glibc, openssl fixes). Drop this override
     # once a chart bump ships a newer digest (Renovate doesn't track it here).
     redis:
       image:
-        tag: latest@sha256:dc39ba054b5d4192d3ebff4ac6643f155e656fc7809c1b2e8df86e2c0a39f204
+        tag: latest@sha256:67111b663b484d6bc540890084215bc970ac0e7a9aa8f1c80cc6c26dd63df859
     cnpg:
       main:
         enabled: false

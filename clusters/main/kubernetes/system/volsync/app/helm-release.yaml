@@ -8,7 +8,7 @@ spec:
   chart:
     spec:
       chart: volsync
-      version: 4.11.0
+      version: 7.2.0
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -22,6 +22,8 @@ spec:
       retries: 3
   upgrade:
     disableSchemaValidation: true
+    # The chart ships the CRDs: update them with the controller (Flux skips CRDs on upgrade by default)
+    crds: CreateReplace
     remediation:
       retries: 3
   values:

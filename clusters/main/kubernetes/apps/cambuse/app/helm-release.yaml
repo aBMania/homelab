@@ -41,6 +41,8 @@ spec:
     deconnexionUrl: https://auth.${DOMAIN_0}/logout?rd=https://cambuse.${DOMAIN_0}/
     postgres:
       instances: 1
+      # Pinned: empty means the operator's default image, which lags behind on fixes (18.3 had fixable CVEs)
+      imageName: ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie@sha256:c3c5892ccc22ed7767e3ba27dedfe6befe460d4b2a8aaa4b0371c1041b2dc701
       taille: 2Gi
       # No CNPG backup yet: the data disk (tank2/talos-data) has hourly + daily TrueNAS snapshots,
       # replicated to the HDD pool. CNPG → S3 comes with Stage 3 (storage design).
